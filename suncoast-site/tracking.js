@@ -108,7 +108,7 @@
     if(!notice){notice=document.createElement('p');notice.setAttribute('data-submit-error','');notice.setAttribute('role','alert');form.appendChild(notice)}
     notice.textContent='';
     notice.appendChild(document.createTextNode(m[0]));
-    var a=document.createElement('a');a.href='tel:+13106541577';a.textContent='(310) 654-1577';
+    var a=document.createElement('a');a.href='tel:+13106865053';a.textContent='(310) 686-5053';
     notice.appendChild(a);
     notice.appendChild(document.createTextNode(m[1]));
   }
@@ -125,7 +125,7 @@
       var call=document.createElement('a');
       call.className='nav-phone-m';
       call.href=phone.getAttribute('href');
-      call.textContent=phone.textContent;
+      call.textContent='(561) 956-8866';
       links.appendChild(call);
     }
     function fit(){
@@ -186,7 +186,7 @@
       a.addEventListener('click',function(){push('suncoast_phone_click',{phone:a.getAttribute('href').replace('tel:','')})})
     });
     document.querySelectorAll('[data-application-start]').forEach(function(a){
-      a.addEventListener('click',function(){push('suncoast_application_start',{destination:a.href})})
+      a.addEventListener('click',function(){push('suncoast_preapproval_click',{destination:a.href})})
     });
     document.querySelectorAll('[data-property-review]').forEach(function(a){
       a.addEventListener('click',function(){push('suncoast_property_review_start',{destination:a.href})})
