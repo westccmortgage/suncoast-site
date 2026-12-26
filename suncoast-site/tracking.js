@@ -31,6 +31,19 @@
     ads.setAttribute('data-suncoast-google-ads','');
     document.head.appendChild(ads);
   }
+  if(!document.querySelector('script[data-suncoast-gtm]')){
+    window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var gtm=document.createElement('script');
+    gtm.async=true;
+    gtm.src='https://www.googletagmanager.com/gtm.js?id=GTM-K2X3X454';
+    gtm.setAttribute('data-suncoast-gtm','');
+    document.head.appendChild(gtm);
+  }
+  if(!window.fbq){
+    (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init','1144514885230362');
+    window.fbq('track','PageView');
+  }
 
   function push(name,extra){window.dataLayer.push(Object.assign({event:name,page_location:window.location.href},extra||{}))}
 
@@ -52,6 +65,7 @@
     if(!item||!item.id||!item.ts||Date.now()-item.ts>30*60*1000){sessionRemove(PENDING_KEY);return}
     sessionRemove(PENDING_KEY);
     push('suncoast_lead_submit',{form_name:item.form_name,lead_event_id:item.id});
+    if(window.fbq){try{window.fbq('track','Lead',{content_name:item.form_name})}catch(e){}}
     window.gtag('event','conversion',{
       send_to:LEAD_DESTINATION,
       value:1.0,
@@ -151,8 +165,26 @@
     window.addEventListener('pageshow',function(){if(open)set(false)});
   }
 
+  function injectAiStrip(){
+    if(document.querySelector('[data-suncoast-ai-strip]'))return;
+    var footer=document.querySelector('footer');
+    if(!footer||!footer.parentNode)return;
+    var l=(document.documentElement.lang||'en').toLowerCase().slice(0,2);
+    var copy={
+      en:{title:'60-Second AI Mortgage & Investor Tools (No Credit Pull)',sub:'Estimate real Cash-to-Close for Non-QM / Bank Statement / HELOC or run Florida Fix & Flip and DSCR rental numbers.',b1:'Launch Wallet WCCM AI →',b2:'Fix & Flip / DSCR Estimator →'},
+      es:{title:'Herramientas AI de 60 Segundos (Sin Revisión de Crédito)',sub:'Calcule su Cash-to-Close para Non-QM / Bank Statement / HELOC o analice proyectos Fix & Flip y DSCR en Florida.',b1:'Abrir Wallet WCCM AI →',b2:'Calculadora Fix & Flip / DSCR →'},
+      pt:{title:'Ferramentas AI de 60 Segundos (Sem Consulta de Crédito)',sub:'Estime seu Cash-to-Close para Non-QM / Bank Statement / HELOC ou simule projetos Fix & Flip e DSCR na Flórida.',b1:'Abrir Wallet WCCM AI →',b2:'Simulador Fix & Flip / DSCR →'}
+    }[l]||{title:'60-Second AI Mortgage & Investor Tools (No Credit Pull)',sub:'Estimate real Cash-to-Close for Non-QM / Bank Statement / HELOC or run Florida Fix & Flip and DSCR rental numbers.',b1:'Launch Wallet WCCM AI →',b2:'Fix & Flip / DSCR Estimator →'};
+    var sec=document.createElement('section');
+    sec.setAttribute('data-suncoast-ai-strip','');
+    sec.style.cssText='background:#0b1324;color:#f8fafc;padding:40px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.1)';
+    sec.innerHTML='<div style="max-width:820px;margin:0 auto"><h2 style="margin:0 0 10px;font-size:1.45rem;color:#fff">'+copy.title+'</h2><p style="margin:0 0 22px;color:#cbd5e1;font-size:.98rem">'+copy.sub+'</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="https://walletwccm.com/" target="_blank" rel="noopener noreferrer" style="background:#2563eb;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600">'+copy.b1+'</a><a href="https://westcoastcapitalinvestment.com/#calculator" target="_blank" rel="noopener noreferrer" style="background:transparent;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.35)">'+copy.b2+'</a></div></div>';
+    footer.parentNode.insertBefore(sec,footer);
+  }
+
   document.addEventListener('DOMContentLoaded',function(){
     injectLanguageLinks();
+    injectAiStrip();
     initMenu();
     document.querySelectorAll('form[data-suncoast-lead]').forEach(function(form){
       Object.keys(saved).forEach(function(k){var el=form.querySelector('[name="'+k+'"]');if(el)el.value=saved[k]});
