@@ -50,3 +50,6 @@ html.menu-open{overflow:hidden}
 .brand strong{text-transform:none;letter-spacing:0;font-size:1.2rem}
 .brand-sub{display:none}
 }
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}
